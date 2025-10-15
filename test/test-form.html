@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历助手测试表单</title>
+  <style>
+    body { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans SC','Microsoft YaHei',Arial,sans-serif; color:#222; margin: 0; }
+    header { position: sticky; top: 0; background: #0ea5e9; color: #fff; padding: 14px 16px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    h2 { margin: 22px 0 10px; font-size: 18px; border-left: 4px solid #0ea5e9; padding-left: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 600; font-size: 13px; color: #444; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="date"], input[type="time"], input[type="month"], input[type="search"], textarea, select {
+      padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    textarea { min-height: 92px; }
+    .hint { color:#666; font-size:12px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row .lbl { width: 96px; text-align: right; color:#444; font-weight:600; }
+    .ce { min-height: 80px; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px; }
+    .toolbar { display:flex; gap:8px; margin: 10px 0 16px; }
+    .toolbar button { padding: 8px 12px; border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; cursor: pointer; }
+    .toolbar button.primary { background:#1677ff; color:#fff; border-color:#1677ff; }
+    .muted { color:#666; }
+    fieldset { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+    legend { padding: 0 6px; color:#0ea5e9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1 style="margin:0; font-size: 20px;">简历助手测试页面</h1>
+      <div class="muted" style="margin-top:6px;">提示：打开本页后点击扩展图标显示右侧面板，使用“设置模型”配置 LLM，点击“—键填入”测试。若以 file:// 打开，请在扩展管理中启用“允许访问文件网址”。</div>
+      <div class="toolbar">
+        <button id="btnClear">清空全部</button>
+        <button id="btnPrefill" class="primary">预填部分（用于验证只填空字段）</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h2>个人信息</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="f_name">姓名</label>
+        <input id="f_name" name="name" type="text" placeholder="请输入姓名" />
+      </div>
+
+      <div class="field">
+        <label for="f_phone">手机号码</label>
+        <input id="f_phone" name="phone" type="tel" placeholder="1380000xxxx" />
+      </div>
+
+      <div class="field">
+        <label id="lbl_email">电子邮箱</label>
+        <input id="f_email" name="email" type="email" aria-labelledby="lbl_email" placeholder="name@example.com" />
+      </div>
+
+      <div class="field">
+        <label>性别（单选框）</label>
+        <div class="row" role="radiogroup" aria-label="性别">
+          <label><input type="radio" name="gender_radio" value="男" /> 男</label>
+          <label><input type="radio" name="gender_radio" value="女" /> 女</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f_gender">性别（下拉）</label>
+        <select id="f_gender" name="gender">
+          <option value="">请选择</option>
+          <option>男</option>
+          <option>女</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f_birth">出生年月</label>
+        <input id="f_birth" name="birth" type="month" />
+      </div>
+
+      <div class="field">
+        <label class="muted">现居城市（邻近文本标签示例）</label>
+        <div class="row">
+          <span class="lbl">现居城市</span>
+          <select id="f_city" name="current_city">
+            <option value="">请选择城市</option>
+            <option>北京</option>
+            <option>上海</option>
+            <option>深圳</option>
+            <option>杭州</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f_addr">通讯地址</label>
+        <input id="f_addr" name="address" type="text" placeholder="请输入详细地址" />
+      </div>
+
+      <div class="field">
+        <label for="f_id">身份证号码</label>
+        <input id="f_id" name="id_card" type="text" placeholder="请输入身份证号" />
+      </div>
+
+      <div class="field">
+        <label for="f_marital">婚姻状况</label>
+        <select id="f_marital" name="marital_status">
+          <option value="">请选择</option>
+          <option>未婚</option>
+          <option>已婚</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f_political">政治面貌</label>
+        <select id="f_political" name="political_status">
+          <option value="">请选择</option>
+          <option>中共党员</option>
+          <option>中共预备党员</option>
+          <option>共青团员</option>
+          <option>群众</option>
+        </select>
+      </div>
+    </div>
+
+    <h2>教育背景</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="f_school">学校</label>
+        <input id="f_school" name="school" type="text" data-label="学校" placeholder="XX大学" />
+      </div>
+
+      <div class="field">
+        <label for="f_college">学院/院系</label>
+        <input id="f_college" name="college_department" type="text" placeholder="计算机学院" />
+      </div>
+
+      <div class="field">
+        <label for="f_major">专业</label>
+        <input id="f_major" name="major" type="text" placeholder="计算机科学与技术" />
+      </div>
+
+      <div class="field">
+        <label for="f_degree">学历</label>
+        <select id="f_degree" name="degree">
+          <option value="">请选择</option>
+          <option>本科</option>
+          <option>硕士</option>
+          <option>博士</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f_gpa">GPA</label>
+        <input id="f_gpa" name="gpa" type="text" placeholder="3.8/4.0" />
+      </div>
+
+      <div class="field">
+        <label for="f_start">开始时间</label>
+        <input id="f_start" name="start_date" type="month" />
+      </div>
+
+      <div class="field">
+        <label for="f_end">结束时间</label>
+        <input id="f_end" name="end_date" type="month" />
+      </div>
+
+      <div class="field">
+        <label for="f_courses">主修课程</label>
+        <textarea id="f_courses" name="courses" placeholder="数据结构、操作系统、计算机网络、数据库系统……"></textarea>
+      </div>
+    </div>
+
+    <h2>实习/工作经历</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="f_intern_company">公司</label>
+        <input id="f_intern_company" name="intern1_company" type="text" placeholder="某科技有限公司" />
+      </div>
+      <div class="field">
+        <label for="f_intern_title">岗位</label>
+        <input id="f_intern_title" name="intern1_title" type="text" placeholder="后端开发实习生" />
+      </div>
+      <div class="field">
+        <label for="f_intern_period">起止</label>
+        <input id="f_intern_period" name="intern1_period" type="text" placeholder="2024.06 - 2024.09" />
+      </div>
+      <div class="field">
+        <label for="f_intern_desc">描述</label>
+        <textarea id="f_intern_desc" name="intern1_desc" placeholder="参与接口开发与单元测试……"></textarea>
+      </div>
+    </div>
+
+    <h2>项目经历</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="f_proj_name">项目名称</label>
+        <input id="f_proj_name" name="proj1_name" type="text" placeholder="智能问答系统" />
+      </div>
+      <div class="field">
+        <label for="f_proj_role">角色</label>
+        <input id="f_proj_role" name="proj1_role" type="text" placeholder="后端负责人" />
+      </div>
+      <div class="field">
+        <label for="f_proj_stack">技术栈</label>
+        <input id="f_proj_stack" name="proj1_stack" type="text" placeholder="Python, FastAPI, MySQL, Redis, Docker" />
+      </div>
+      <div class="field">
+        <label>项目描述（contenteditable）</label>
+        <div id="f_proj_desc" name="proj1_desc" class="ce" contenteditable="true" aria-label="项目描述，contenteditable 区域"></div>
+        <div class="hint">提示：该区域为 contenteditable，点击右侧气泡会在光标处插入，不覆盖已有内容。</div>
+      </div>
+    </div>
+
+    <h2>其他</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="f_target_city">期望城市</label>
+        <input id="f_target_city" name="target_city" type="text" placeholder="上海" />
+      </div>
+      <div class="field">
+        <label for="f_site">个人网站</label>
+        <input id="f_site" name="site" type="url" placeholder="https://example.com" />
+      </div>
+      <div class="field">
+        <label for="f_github">GitHub</label>
+        <input id="f_github" name="github" type="url" placeholder="https://github.com/yourname" />
+      </div>
+      <div class="field">
+        <label>自我评价（contenteditable）</label>
+        <div id="f_self" name="self_desc" class="ce" contenteditable="true" aria-label="自我评价"></div>
+      </div>
+      <div class="field">
+        <label>是否接受调剂（复选框）</label>
+        <div class="row"><label><input type="checkbox" id="f_adjust" name="adjustable" /> 接受调剂</label></div>
+      </div>
+    </div>
+
+    <h2>兼容性小测试（标签关联方式）</h2>
+    <div class="grid">
+      <div class="field">
+        <label>包裹式 Label</label>
+        <label class="row" style="justify-content:flex-start;">
+          <span class="lbl">籍贯</span>
+          <input id="f_hometown" name="hometown" type="text" placeholder="江苏南京" />
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="f_nationality">国籍（for 关联）</label>
+        <input id="f_nationality" name="nationality" type="text" placeholder="中国" />
+      </div>
+
+      <div class="field">
+        <label id="lbl_eth">民族（aria-labelledby）</label>
+        <input id="f_ethnicity" name="ethnicity" type="text" aria-labelledby="lbl_eth" placeholder="汉族" />
+      </div>
+
+      <div class="field">
+        <label>邮箱（aria-label）</label>
+        <input id="f_email2" name="email2" type="email" aria-label="电子邮箱" placeholder="name@domain.com" />
+      </div>
+
+      <div class="field">
+        <label for="f_placeholder">占位提示判定</label>
+        <input id="f_placeholder" name="placeholder_only" type="text" placeholder="请选择" />
+      </div>
+    </div>
+
+    <fieldset style="margin-top:18px;">
+      <legend>其它输入类型</legend>
+      <div class="grid">
+        <div class="field"><label for="f_time">时间</label><input id="f_time" type="time" /></div>
+        <div class="field"><label for="f_date">日期</label><input id="f_date" type="date" /></div>
+        <div class="field"><label for="f_number">数字</label><input id="f_number" type="number" placeholder="123" /></div>
+        <div class="field"><label for="f_search">搜索</label><input id="f_search" type="search" placeholder="搜索关键词" /></div>
+        <div class="field"><label for="f_password">密码（应忽略）</label><input id="f_password" type="password" placeholder="******" /></div>
+      </div>
+      <div class="hint" style="margin-top:6px;">注意：插件不会填写密码类型；单选/复选将按点击气泡或自动匹配进行选择。</div>
+    </fieldset>
+
+    <p class="muted" style="margin-top:18px;">Tips：
+      1) 点击右上角“预填部分”将填写少量字段，便于验证“一键填入”仅填空字段；
+      2) 推荐用 LLM 模式测试更多字段智能匹配；
+      3) 若以本地文件方式打开，需要在扩展管理中为本扩展开启“允许访问文件网址”。
+    </p>
+  </div>
+
+  <script>
+    function setValue(el, val) {
+      if (!el) return;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'input') {
+        const t = (el.getAttribute('type') || 'text').toLowerCase();
+        if (t === 'radio' || t === 'checkbox') { el.checked = !!val; return; }
+        el.value = val;
+      } else if (tag === 'textarea') {
+        el.value = val;
+      } else if (tag === 'select') {
+        const v = String(val);
+        let matched = false;
+        Array.from(el.options).forEach(opt => {
+          if (!matched && (opt.value === v || opt.text === v)) { opt.selected = true; matched = true; }
+        });
+        if (!matched) el.selectedIndex = 0;
+      } else if (el.getAttribute('contenteditable') === '' || el.getAttribute('contenteditable') === 'true') {
+        el.textContent = val;
+      }
+    }
+
+    function clearAll() {
+      document.querySelectorAll('input,textarea,select,[contenteditable]')
+        .forEach(el => {
+          const tag = el.tagName.toLowerCase();
+          if (tag === 'input') {
+            const t = (el.getAttribute('type') || 'text').toLowerCase();
+            if (t === 'radio' || t === 'checkbox') { el.checked = false; return; }
+            el.value = '';
+          } else if (tag === 'textarea') {
+            el.value = '';
+          } else if (tag === 'select') {
+            el.selectedIndex = 0;
+          } else if (el.getAttribute('contenteditable') === '' || el.getAttribute('contenteditable') === 'true') {
+            el.textContent = '';
+          }
+        });
+    }
+
+    function prefillSome() {
+      setValue(document.getElementById('f_name'), '已有姓名（应保持不被覆盖）');
+      setValue(document.getElementById('f_phone'), '13800001111');
+      setValue(document.getElementById('f_email'), 'zhangsan@example.com');
+      // 选择下拉性别为女
+      const g = document.getElementById('f_gender');
+      if (g) g.value = '女';
+      // 其它保持为空，便于“一键填入”
+    }
+
+    document.getElementById('btnClear').addEventListener('click', clearAll);
+    document.getElementById('btnPrefill').addEventListener('click', prefillSome);
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历自动填写助手 - 配置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>简历自动填写助手 - 配置</h1>
+    <p class="muted">说明：数据保存在浏览器本地（chrome.storage.local）。右侧面板展示为“分类 - 多条目（气泡）”。</p>
+
+    <div class="actions">
+      <button id="btnExport">导出 JSON</button>
+      <label class="import">
+        <input type="file" id="fileImport" accept="application/json" /> 导入 JSON
+      </label>
+      <button id="btnDefault" class="secondary">恢复默认数据</button>
+      <button id="btnSave" class="primary">保存</button>
+    </div>
+
+    <textarea id="json" spellcheck="false" placeholder="在此粘贴/编辑你的数据 JSON"></textarea>
+
+    <details>
+      <summary>数据结构示例</summary>
+      <pre><code>[
+  {
+    "id": "personal",
+    "name": "个人信息",
+    "items": [
+      { "id": "name", "label": "姓名", "value": "张三" },
+      { "id": "gender", "label": "性别", "value": "男" }
+    ]
+  },
+  { "id": "intern", "name": "实习经历", "items": [ { "id": "intern1_desc", "label": "实习1-描述", "value": "..." } ] }
+]</code></pre>
+    </details>
+
+    <p class="muted">提示：在表单页面点击扩展图标显示面板，把鼠标移动到要填写的输入框，再点击右侧气泡完成填写。</p>
+
+    <hr />
+
+    <h2 id="model">模型配置（Gemini 格式）</h2>
+    <p class="muted">用于 LLM 智能一键填入。默认为 Gemini API；也可填写兼容 Gemini generateContent 格式的自建/代理服务。</p>
+
+    <div class="form-grid">
+      <label>
+        <div>Endpoint</div>
+        <input id="modelEndpoint" type="text" placeholder="https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent" />
+      </label>
+      <label>
+        <div>Model</div>
+        <input id="modelName" type="text" placeholder="gemini-1.5-flash" />
+      </label>
+      <label>
+        <div>API Key</div>
+        <input id="modelKey" type="password" placeholder="仅保存在本地" />
+      </label>
+      <label>
+        <div>请求超时（毫秒）</div>
+        <input id="modelTimeout" type="number" min="3000" max="60000" step="500" placeholder="12000" />
+      </label>
+    </div>
+    <div class="actions">
+      <button id="btnSaveModel" class="primary">保存模型配置</button>
+      <button id="btnTestModel">测试模型</button>
+    </div>
+    <p class="muted">提示：建议 8000–15000 毫秒。超过 60 秒会被限制为 60 秒。</p>
+    <div id="testResult" class="muted" style="white-space: pre-wrap; margin-top: 8px;"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

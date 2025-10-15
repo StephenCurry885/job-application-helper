@@ -1,0 +1,19 @@
+body { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans SC','Microsoft YaHei',Arial,sans-serif; color: #222; }
+.wrap { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+h1 { font-size: 20px; margin: 0 0 8px; }
+.muted { color: #666; }
+.actions { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
+button { padding: 8px 12px; border: 1px solid #d0d5dd; background: #fff; border-radius: 8px; cursor: pointer; }
+button.primary { background: #1677ff; color: #fff; border-color: #1677ff; }
+button.secondary { background: #f3f4f6; }
+label.import { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+label.import input { display: none; }
+#json { width: 100%; height: 420px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 13px; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fafafa; }
+summary { cursor: pointer; margin-top: 10px; }
+pre { background: #f7f7f8; padding: 10px; border-radius: 8px; border: 1px solid #eee; overflow: auto; }
+
+/* 模型配置表单 */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+.form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #444; }
+.form-grid input { width: 100%; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; font-size: 13px; }
+.form-grid input:focus { outline: none; border-color: #1677ff; box-shadow: 0 0 0 3px rgba(22,119,255,.08); }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历助手 · 信息编辑器</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>信息编辑器</h1>
+    <div class="spacer"></div>
+    <label class="btn" for="importFile">导入 JSON</label>
+    <input id="importFile" type="file" accept="application/json,.json" hidden />
+    <button id="exportBtn" class="btn">导出 JSON</button>
+    <button id="saveBtn" class="btn primary">保存</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-actions">
+        <button id="addCatBtn" class="btn primary">新建分类</button>
+        <button id="renameCatBtn" class="btn">重命名</button>
+        <button id="delCatBtn" class="btn danger">删除</button>
+      </div>
+      <ul id="catList" class="cat-list"></ul>
+    </aside>
+
+    <section class="content">
+      <div class="content-header">
+        <h2 id="catTitle">未选择分类</h2>
+        <div class="content-actions">
+          <button id="addItemBtn" class="btn primary">新增条目</button>
+        </div>
+      </div>
+
+      <div id="itemForm" class="item-form hidden">
+        <div class="row">
+          <label>名称</label>
+          <input id="itemLabel" type="text" placeholder="如：姓名 / 电话 / 邮箱" />
+        </div>
+        <div class="row">
+          <label>内容</label>
+          <textarea id="itemValue" rows="5" placeholder="填写对应的内容"></textarea>
+        </div>
+        <div class="form-actions">
+          <button id="confirmItemBtn" class="btn primary">确定</button>
+          <button id="cancelItemBtn" class="btn">取消</button>
+        </div>
+      </div>
+
+      <table class="items">
+        <thead>
+          <tr>
+            <th style="width: 24%">名称</th>
+            <th>内容预览</th>
+            <th style="width: 140px">操作</th>
+          </tr>
+        </thead>
+        <tbody id="itemTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="itemRowTpl">
+    <tr>
+      <td class="item-label"></td>
+      <td class="item-value"></td>
+      <td class="item-actions">
+        <button data-act="edit" class="btn small">编辑</button>
+        <button data-act="del" class="btn small danger">删除</button>
+      </td>
+    </tr>
+  </template>
+
+  <script src="index.js"></script>
+</body>
+</html>
